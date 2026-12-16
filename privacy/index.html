@@ -57,7 +57,7 @@
     <main id="main" class="page-shell">
       <section class="hero">
         <div>
-          <span class="eyebrow">Privacy policy · effective 25 August 2026</span>
+          <span class="eyebrow">Privacy policy · effective 16 December 2026</span>
           <h1>Your data stays in view.</h1>
           <p class="hero-copy">
             Armory Relay is a read-only companion with no developer-operated
@@ -89,7 +89,7 @@
           </dl>
           <dl class="fact">
             <dt>Updated</dt>
-            <dd>25 August 2026</dd>
+            <dd>16 December 2026</dd>
           </dl>
         </aside>
       </section>
@@ -210,14 +210,43 @@
               cosmetic catalog are cached in IndexedDB.
             </p>
 
-            <h3>Wishlist</h3>
+            <h3>Daily store history</h3>
             <p>
-              Skin identifiers added to the wishlist are stored only on the
-              device. After a successful storefront refresh, Armory Relay
-              compares the daily offers and Night Market with that local
-              wishlist and displays any matches inside the app. The wishlist is
-              not sent to a developer-operated server and the app does not use
-              push or local notifications for these matches.
+              Starting with version 1.6.0, the app saves a record on this device
+              when it displays fresh daily offers. Each account has a separate
+              IndexedDB entry keyed by its Riot player identifier (PUUID). It
+              contains the rotation end time, first and last visit times and up
+              to four items per rotation, including offer and skin IDs, names,
+              item type, price, currency and artwork URL.
+            </p>
+            <p>
+              The app groups these records on your device so you can search by
+              name, see when an item appeared and compare recorded prices. It
+              cannot fill in days you missed. Demo data, cached displays, Night
+              Market offers and background checks do not add records. This
+              history contains no session tokens. The app does not upload your
+              history or search queries to the developer. Loading an image can
+              send its URL and connection details to the content provider
+              described above.
+            </p>
+
+            <h3>Wishlist and optional Android notifications</h3>
+            <p>
+              The wishlist uses local skin IDs. The app checks daily and Night
+              Market offers for matches. Android notifications are off by
+              default. If you enable them, the app can check linked accounts in
+              the background about once an hour, renew sessions with Riot when
+              needed and show local notifications for wishlist matches, new
+              collections, Night Market or a required sign-in. These checks use
+              the Riot services described above. Android scheduling,
+              connectivity and notification permission affect delivery.
+            </p>
+            <p>
+              You can disable the categories in Settings → Store notifications.
+              Android can also block notifications. To stop the scheduled
+              checks, switch off all categories in the app. Notification content
+              may include item names. The developer does not run a push
+              notification server for these checks.
             </p>
 
             <h3>Google Play Billing and Armory Relay Plus</h3>
@@ -331,6 +360,10 @@
             <span class="section-label">03 · Processing purposes</span>
             <h2>Why data is used</h2>
             <ul>
+              <li>
+                To show past daily offers and prices on this device and provide
+                optional local alerts for linked accounts.
+              </li>
               <li>
                 To provide store viewing, authentication, region, language,
                 caching and session renewal expressly requested by the user.
@@ -458,6 +491,23 @@
                 storage until changed, Android app-data clearing or uninstall.
               </li>
               <li>
+                <strong>Daily store history</strong><br />Up to 90 rotations
+                from the past 90 days per account. The app removes older records
+                when it next reads or updates that account’s history. Older data
+                may remain on disk while the account is inactive. Clearing
+                history, signing out of that account, unlinking it, clearing
+                Android app data or uninstalling the app removes its history
+                from the device.
+              </li>
+              <li>
+                <strong>Notification data</strong><br />Settings, item names and
+                identifiers, account associations and check status are stored
+                locally. The app prunes event markers older than 90 days when
+                processing alerts and rotates limited local diagnostic logs.
+                These records are separate from store history. Clearing Android
+                app data or uninstalling removes them.
+              </li>
+              <li>
                 <strong>Wishlist</strong><br />Wishlist skin identifiers remain
                 locally until changed, Android app-data clearing or uninstall.
               </li>
@@ -488,6 +538,14 @@
             <span class="section-label">06 · Device controls</span>
             <h2>How to delete data</h2>
             <ol>
+              <li>
+                In version 1.6.0 or later, select the account, open <strong>View
+                history</strong> from Store or Settings, choose <strong>Clear
+                this account’s history</strong> and confirm <strong>Delete
+                history</strong>. The wishlist and other accounts are unchanged.
+                The next fresh daily store you open starts a new history.
+                Clearing the store cache alone does not clear history.
+              </li>
               <li>
                 <strong>Clear the cached store and catalog:</strong> choose
                 <strong>Settings → Clear cache</strong>. This does not sign you
@@ -615,7 +673,7 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <p>© 2026 Gerard Rey Mañas</p>
-        <p>Privacy policy · Effective 25 August 2026</p>
+        <p>Privacy policy · Effective 16 December 2026</p>
       </div>
     </footer>
   </body>

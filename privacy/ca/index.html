@@ -62,7 +62,7 @@
       <section class="hero">
         <div>
           <span class="eyebrow"
-            >Política de privacitat · vigent des del 25 d'agost de 2026</span
+            >Política de privacitat · vigent des del 16 de desembre de 2026</span
           >
           <h1>Les teves dades, sempre a la vista.</h1>
           <p class="hero-copy">
@@ -95,7 +95,7 @@
           </dl>
           <dl class="fact">
             <dt>Actualitzada</dt>
-            <dd>25 d'agost de 2026</dd>
+            <dd>16 de desembre de 2026</dd>
           </dl>
         </aside>
       </section>
@@ -223,15 +223,48 @@
               cosmètics es desen a IndexedDB.
             </p>
 
-            <h3>Wishlist</h3>
+            <h3>Historial de la botiga</h3>
             <p>
-              Els identificadors de skins afegits a la wishlist es desen
-              únicament al dispositiu. Després d'actualitzar correctament la
-              botiga, Armory Relay compara les ofertes diàries i el Night Market
-              amb aquesta wishlist local i mostra les coincidències dins de
-              l'aplicació. La wishlist no s'envia a cap servidor del
-              desenvolupador i l'aplicació no utilitza notificacions push ni
-              locals per a aquestes coincidències.
+              A partir de la versió 1.6.0, l’aplicació desa un registre en
+              aquest dispositiu quan mostra ofertes diàries actualitzades. Cada
+              compte té una entrada pròpia a IndexedDB identificada pel codi de
+              jugador de Riot (PUUID). Es desen el final de la rotació, la
+              primera i l’última consulta i fins a quatre articles per rotació,
+              amb els identificadors de l’oferta i de la skin, els noms, el
+              tipus d’article, el preu, la moneda i l’URL de la imatge.
+            </p>
+            <p>
+              L’aplicació agrupa els registres al dispositiu perquè puguis
+              cercar per nom, veure quan va aparèixer cada article i comparar
+              els preus desats. Els dies que no vas consultar no es poden
+              recuperar. La demostració, les vistes de la memòria cau, el Night
+              Market i les comprovacions en segon pla queden fora de
+              l’historial. L’historial no conté tokens de sessió. L’aplicació no
+              envia l’historial ni les cerques al desenvolupador. Quan carrega
+              imatges, el proveïdor de contingut descrit anteriorment pot rebre
+              l’URL i dades de connexió.
+            </p>
+
+            <h3>Llista de desitjos i notificacions opcionals d’Android</h3>
+            <p>
+              La llista de desitjos desa els identificadors de les skins al
+              dispositiu. L’aplicació compara la llista amb les ofertes diàries
+              i el Night Market. Les notificacions estan desactivades per
+              defecte. Si les actives, l’aplicació pot consultar els comptes
+              vinculats en segon pla aproximadament cada hora, renovar les
+              sessions amb Riot quan calgui i mostrar avisos locals de
+              coincidències, noves col·leccions, el Night Market o la necessitat
+              de tornar a iniciar sessió. Les consultes fan servir els serveis
+              de Riot que s’han descrit abans. El lliurament depèn de la
+              programació d’Android, la connexió i els permisos.
+            </p>
+            <p>
+              Pots desactivar les categories a Configuració → Notificacions de
+              la botiga. Android també permet blocar els avisos. Per aturar les
+              comprovacions programades, desactiva totes les categories a
+              l’aplicació. Els avisos poden incloure noms d’articles. El
+              desenvolupador no fa servir un servidor de notificacions push per
+              a aquestes consultes.
             </p>
 
             <h3>Google Play Billing i Armory Relay Plus</h3>
@@ -346,6 +379,10 @@
             <span class="section-label">03 · Finalitats del tractament</span>
             <h2>Per què s'utilitzen les dades</h2>
             <ul>
+              <li>
+                Per mostrar ofertes i preus anteriors en aquest dispositiu i
+                oferir avisos locals opcionals dels comptes vinculats.
+              </li>
               <li>
                 Per oferir les funcions de botiga, autenticació, regió, idioma,
                 memòria cau i renovació sol·licitades per l'usuari.
@@ -472,6 +509,25 @@
                 local fins a canviar-los, esborrar dades o desinstal·lar.
               </li>
               <li>
+                <strong>Historial de la botiga</strong><br />Fins a 90 rotacions
+                dels últims 90 dies per compte. L’aplicació elimina els
+                registres més antics quan torna a llegir o actualitzar
+                l’historial del compte. Es poden conservar al dispositiu mentre
+                el compte estigui inactiu. També s’eliminen en esborrar
+                l’historial, tancar la sessió del compte, desvincular-lo,
+                esborrar les dades de l’aplicació a Android o desinstal·lar-la.
+              </li>
+              <li>
+                <strong>Dades de les notificacions</strong><br />Les
+                preferències, els noms i identificadors dels articles, les
+                associacions de comptes i l’estat de les consultes es desen
+                localment. Quan es processen avisos, s’eliminen els marcadors
+                d’esdeveniments de més de 90 dies. Els registres locals de
+                diagnòstic tenen una mida limitada i es renoven. Són
+                independents de l’historial de la botiga. S’eliminen en esborrar
+                les dades de l’aplicació a Android o desinstal·lar-la.
+              </li>
+              <li>
                 <strong>Wishlist</strong><br />Els identificadors de skins
                 romanen localment fins a modificar-los, esborrar les dades
                 Android o desinstal·lar.
@@ -503,6 +559,14 @@
             <span class="section-label">06 · Controls del dispositiu</span>
             <h2>Com eliminar les dades</h2>
             <ol>
+              <li>
+                A partir de la versió 1.6.0, selecciona el compte i obre
+                l’historial des de la botiga o la configuració. Tria l’opció
+                d’esborrar l’historial d’aquest compte i confirma-la. La llista
+                de desitjos i els altres comptes es conserven. La pròxima botiga
+                diària que obris amb dades actualitzades iniciarà un historial
+                nou. Esborrar només la memòria cau conserva l’historial.
+              </li>
               <li>
                 <strong>Esborrar la botiga i el catàleg:</strong> selecciona
                 <strong>Configuració → Esborrar memòria cau</strong>. Això no
@@ -634,7 +698,7 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <p>© 2026 Gerard Rey Mañas</p>
-        <p>Política de privacitat · Vigent des del 25 d'agost de 2026</p>
+        <p>Política de privacitat · Vigent des del 16 de desembre de 2026</p>
       </div>
     </footer>
   </body>
